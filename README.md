@@ -2,7 +2,7 @@
 
 **Modernising legacy infrastructure into a secure, automated hybrid cloud: a two-Trust resilience and integration proof of concept.**
 
-![Status](https://img.shields.io/badge/status-Phase%200%20in%20progress-orange)
+![Status](https://img.shields.io/badge/status-Phases%200%20and%201%20complete-brightgreen)
 ![Data](https://img.shields.io/badge/data-100%25%20synthetic-blue)
 ![Cloud](https://img.shields.io/badge/cloud-Azure%20%2B%20AWS-0078D4)
 ![IaC](https://img.shields.io/badge/IaC-Terraform%20%2B%20Ansible-7B42BC)
@@ -164,7 +164,7 @@ flowchart LR
 | Phase | Focus | Release tag | Status |
 |---|---|---|---|
 | 0 | Engineering foundation: repo, CI, secret scanning, branch protection | `v0.1-foundation` | Completed |
-| 1 | Discovery: CMDB, dependency map, criticality, migration options | `v0.2-discovery` | Planned |
+| 1 | Discovery: CMDB, dependency map, criticality, migration options | `v0.2-discovery` | Completed |
 | 2 | Legacy baseline: AD, DNS, DHCP, GPO, SQL, synthetic clinical app, baseline metrics | `v0.3-legacy-baseline` | Planned |
 | 3 | VRF segmentation: isolated zones, default-deny policy, regression tests | `v0.4-vrf-segmentation` | Planned |
 | 4 | Storage and offsite backup: 3-2-1-1-0, Raspberry Pi, immutable copy, restore drills | `v0.5-backup` | Planned |
@@ -175,6 +175,8 @@ flowchart LR
 | 9 | Observability and AIOps: SLOs, dashboards, AI triage agent | `v0.10-observability` | Planned |
 | 10 | Two-Trust interoperability: authenticated FHIR-style exchange | `v0.11-interop` | Planned |
 | 11 | Governance, benefits report and end-to-end demonstration | `v1.0` | Planned |
+
+**Current status:** Phases 0 and 1 are complete. Phase 2 (legacy baseline and identity) is next.
 
 There is no fixed finish date. The aim is to understand and be able to rebuild every layer from memory, not to rush a demo.
 
