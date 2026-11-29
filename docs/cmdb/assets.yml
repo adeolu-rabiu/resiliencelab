@@ -1,0 +1,230 @@
+# ResilienceLab CMDB
+# Phase 1 synthetic Trust North legacy environment.
+# All proposed assets and recovery targets are lab planning assumptions.
+
+assets:
+  - id: HYP-001
+    name: rabtech
+    type: hypervisor
+    trust: Trust North
+    role: Proxmox VE hypervisor hosting the lab environment
+    os: Proxmox VE 9.2.3
+    owner: Infrastructure Team
+    criticality: C1
+    recovery_priority: 1
+    rto_hours: 1
+    rpo_hours: 0.25
+    phase_built: Existing
+    depends_on: []
+
+  - id: NET-001
+    name: vmbr0
+    type: network
+    trust: Trust North
+    role: Proxmox virtual network bridge for the legacy flat network
+    os: Linux bridge
+    owner: Network Team
+    criticality: C1
+    recovery_priority: 1
+    rto_hours: 1
+    rpo_hours: 0.25
+    phase_built: Existing
+    depends_on:
+      - HYP-001
+
+  - id: SRV-001
+    name: dc01
+    type: server
+    trust: Trust North
+    role: Primary Active Directory domain controller, DNS and DHCP
+    os: Windows Server (version to be confirmed)
+    owner: Infrastructure Team
+    criticality: C1
+    recovery_priority: 1
+    rto_hours: 1
+    rpo_hours: 0.25
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - HYP-001
+      - NET-001
+
+  - id: SRV-002
+    name: frr01
+    type: server
+    trust: Trust North
+    role: FRRouting network routing service
+    os: Linux (distribution to be confirmed)
+    owner: Network Team
+    criticality: C2
+    recovery_priority: 2
+    rto_hours: 4
+    rpo_hours: 1
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - HYP-001
+      - NET-001
+
+  - id: SRV-003
+    name: sql01
+    type: server
+    trust: Trust North
+    role: SQL Server database host
+    os: Windows Server (version to be confirmed)
+    owner: Database Team
+    criticality: C1
+    recovery_priority: 1
+    rto_hours: 1
+    rpo_hours: 0.25
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - HYP-001
+      - NET-001
+      - SRV-001
+
+  - id: DB-001
+    name: clinical-db
+    type: database
+    trust: Trust North
+    role: Synthetic clinical application database
+    os: Microsoft SQL Server (version to be confirmed)
+    owner: Database Team
+    criticality: C1
+    recovery_priority: 1
+    rto_hours: 1
+    rpo_hours: 0.25
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - SRV-003
+
+  - id: SRV-004
+    name: app01
+    type: server
+    trust: Trust North
+    role: Host for the synthetic clinical application
+    os: Linux (distribution to be confirmed)
+    owner: Application Team
+    criticality: C1
+    recovery_priority: 1
+    rto_hours: 1
+    rpo_hours: 0.25
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - HYP-001
+      - NET-001
+      - SRV-001
+      - SRV-003
+
+  - id: APP-001
+    name: clinical-app
+    type: application
+    trust: Trust North
+    role: Synthetic clinical application providing HTTP access
+    os: Application runtime (to be confirmed)
+    owner: Application Team
+    criticality: C1
+    recovery_priority: 1
+    rto_hours: 1
+    rpo_hours: 0.25
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - SRV-004
+      - DB-001
+
+  - id: SRV-005
+    name: dc02
+    type: server
+    trust: Trust North
+    role: Secondary Active Directory domain controller and DNS
+    os: Windows Server (version to be confirmed)
+    owner: Infrastructure Team
+    criticality: C2
+    recovery_priority: 2
+    rto_hours: 4
+    rpo_hours: 1
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - HYP-001
+      - NET-001
+      - SRV-001
+
+  - id: STO-001
+    name: pbs01
+    type: storage
+    trust: Trust North
+    role: Proxmox Backup Server for lab workload backups
+    os: Proxmox Backup Server (version to be confirmed)
+    owner: Backup and Recovery Team
+    criticality: C2
+    recovery_priority: 2
+    rto_hours: 4
+    rpo_hours: 1
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - HYP-001
+      - NET-001
+
+  - id: SRV-006
+    name: gw01
+    type: server
+    trust: Trust North
+    role: Windows RRAS gateway providing routing and NAT
+    os: Windows Server (version to be confirmed)
+    owner: Network Team
+    criticality: C2
+    recovery_priority: 2
+    rto_hours: 4
+    rpo_hours: 1
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - HYP-001
+      - NET-001
+
+  - id: SRV-007
+    name: mon01
+    type: server
+    trust: Trust North
+    role: Central monitoring and observability server
+    os: Linux (distribution to be confirmed)
+    owner: Monitoring Team
+    criticality: C3
+    recovery_priority: 3
+    rto_hours: 24
+    rpo_hours: 24
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - HYP-001
+      - NET-001
+
+  - id: CLI-001
+    name: client01
+    type: client
+    trust: Trust North
+    role: Domain-joined workstation used to access the clinical application
+    os: Windows 11 (planned)
+    owner: End User Computing Team
+    criticality: C3
+    recovery_priority: 3
+    rto_hours: 24
+    rpo_hours: 24
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - HYP-001
+      - NET-001
+      - SRV-001
+      - APP-001
+
+  - id: CLI-002
+    name: admin01
+    type: client
+    trust: Trust North
+    role: Administrator workstation accessing Proxmox management
+    os: Windows 11 (planned)
+    owner: Infrastructure Team
+    criticality: C2
+    recovery_priority: 2
+    rto_hours: 4
+    rpo_hours: 1
+    phase_built: Phase 2 (planned)
+    depends_on:
+      - HYP-001
+      - NET-001
