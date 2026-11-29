@@ -1,0 +1,95 @@
+# ResilienceLab CMDB
+# Phase 1 synthetic Trust North network communication flows.
+# These are planned flows, not deployed firewall rules.
+
+flows:
+  - id: F01
+    source: client01
+    destination: dc01
+    protocol: TCP/UDP
+    ports:
+      - 53
+      - 88
+      - 389
+      - 445
+    purpose: DNS, Kerberos, LDAP and SMB for domain services
+
+  - id: F02
+    source: client01
+    destination: dc01
+    protocol: UDP
+    ports:
+      - 67
+    purpose: DHCP client requests
+
+  - id: F03
+    source: client01
+    destination: clinical-app
+    protocol: TCP
+    ports:
+      - 8000
+    purpose: HTTP access to the synthetic clinical application
+
+  - id: F04
+    source: app01
+    destination: sql01
+    protocol: TCP
+    ports:
+      - 1433
+    purpose: SQL Server TDS database connectivity
+
+  - id: F05
+    source: app01
+    destination: dc01
+    protocol: TCP/UDP
+    ports:
+      - 53
+      - 88
+      - 389
+    purpose: DNS, Kerberos and LDAP directory services
+
+  - id: F06
+    source: sql01
+    destination: dc01
+    protocol: TCP/UDP
+    ports:
+      - 53
+      - 88
+      - 389
+    purpose: DNS, Kerberos and LDAP directory services
+
+  - id: F07
+    source: dc01
+    destination: dc02
+    direction: bidirectional
+    protocol: TCP/UDP
+    ports:
+      - 135
+      - 389
+      - 445
+      - dynamic RPC
+    purpose: Active Directory replication
+
+  - id: F08
+    source: dc01
+    destination: gw01
+    protocol: any
+    ports:
+      - any
+    purpose: Default route and NAT path; representative legacy gateway flow
+
+  - id: F09
+    source: admin01
+    destination: rabtech
+    protocol: TCP
+    ports:
+      - 8006
+    purpose: Proxmox web management access
+
+  - id: F10
+    source: admin01
+    destination: rabtech
+    protocol: TCP
+    ports:
+      - 22
+    purpose: SSH management access

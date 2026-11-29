@@ -89,3 +89,52 @@ Pending:
 - Record CPU and memory utilisation.
 - Check network bridge allocations.
 - Capture Proxmox baseline evidence.
+
+## 8. Phase 1 Legacy Environment
+
+The legacy Trust North environment is planned as a
+synthetic infrastructure estate hosted on the existing
+Proxmox environment.
+
+### Planned gateway VM
+
+| Resource | Planned specification |
+|---|---|
+| VM name | gw01 |
+| Role | Windows RRAS and NAT gateway |
+| vCPU | 2 |
+| RAM | 4 GiB |
+| Disk | 40 GiB |
+| Network | vmbr0 |
+| Deployment phase | Phase 2 |
+
+These are proposed resources and must be reviewed
+against available host capacity before deployment.
+
+### Trust South remote Proxmox host
+
+Trust South is planned as a second physical Proxmox
+host at a remote location.
+
+The remote host is not yet deployed or connected.
+
+Planning requirements:
+
+- Confirm available physical CPU and RAM.
+- Confirm storage capacity and backup options.
+- Discover the remote LAN subnet.
+- Check for IP addressing conflicts with Trust North.
+- Plan an outbound-initiated VPN connection.
+- Restrict remote management access.
+- Document recovery arrangements if the remote host becomes unavailable.
+
+### Deployment constraints
+
+- Do not stop or modify VM 500 (DO-NOT-STOP-obot-ubuntu).
+- Do not deploy additional workloads without checking host capacity.
+- Preserve existing Proxmox management connectivity.
+- Verify storage and bridge configuration before creating VMs.
+- Back up relevant Proxmox configuration before infrastructure changes.
+
+Trust South connectivity and physical deployment remain
+planned activities, not completed implementations.

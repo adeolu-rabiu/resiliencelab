@@ -64,3 +64,43 @@ Pending:
 - Confirm bridge and VLAN design.
 - Verify routing boundaries.
 - Document approved traffic flows.
+
+## 8. Legacy Trust North Environment
+
+The Phase 1 discovery environment represents a synthetic legacy
+Trust North network.
+
+| Component | Details |
+|---|---|
+| Network | Legacy flat network |
+| Subnet | 10.99.0.0/24 |
+| Proxmox bridge | vmbr0 |
+| Gateway | gw01 |
+| Gateway function | Windows RRAS and NAT |
+| Network segmentation | None between legacy hosts |
+
+### Legacy network characteristics
+
+- Legacy workloads share the 10.99.0.0/24 subnet.
+- The Proxmox vmbr0 bridge provides connectivity between lab workloads.
+- gw01 provides the planned routing and NAT function.
+- Host-to-host traffic is not currently segmented by VLAN or VRF.
+- The legacy network is a discovery and migration-planning environment.
+
+### Trust South remote connectivity
+
+Trust South is planned as a second physical Proxmox environment
+hosted at a remote location.
+
+The remote LAN subnet has not yet been confirmed.
+
+Before implementation:
+
+- Discover the remote LAN addressing scheme.
+- Check for overlapping IP ranges.
+- Plan an outbound-initiated VPN connection.
+- Restrict cross-site traffic to explicitly approved flows.
+- Avoid exposing Proxmox management interfaces directly to the internet.
+
+The Trust South network and VPN remain planned components and
+are not yet implemented.
