@@ -1,0 +1,56 @@
+# Stage 1 evidence - Windows Server 2022 template (VMID 5099)
+Captured: 2026-12-28T21:41:07+00:00 on rabtech
+
+## pveversion
+pve-manager/9.2.3/d0fde103346cf89a (running kernel: 7.0.12-1-pve)
+
+## qm config 5099
+agent: 1
+bios: ovmf
+boot: order=scsi0;ide0;net0;ide2
+cores: 2
+efidisk0: vmdata:5099/base-5099-disk-0.qcow2,efitype=4m,ms-cert=2023k,pre-enrolled-keys=1,size=528K
+ide0: none,media=cdrom
+ide2: none,media=cdrom
+machine: pc-q35-11.0
+memory: 4096
+meta: creation-qemu=11.0.0,ctime=1797712482
+name: tpl-ws2022
+net0: virtio=BC:24:11:4C:C7:7C,bridge=vmbr0
+ostype: win11
+scsi0: vmdata:5099/base-5099-disk-1.qcow2,discard=on,iothread=1,size=60G
+scsihw: virtio-scsi-single
+smbios1: uuid=d04c9d78-36b1-4b13-8b19-13700e5d2361
+template: 1
+vga: std,clipboard=vnc
+vmgenid: 03e625fb-b78a-4352-8a3f-de508a85ef51
+
+## Template flag
+template: 1
+
+## Disks (base- prefix proves qm template succeeded)
+Volid                              Format  Type             Size VMID
+vmdata:5099/base-5099-disk-0.qcow2 qcow2   images         540672 5099
+vmdata:5099/base-5099-disk-1.qcow2 qcow2   images    64424509440 5099
+
+## Bridges
+auto vmbr10
+iface vmbr10 inet manual
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
+
+## Storage
+Name                Type     Status     Total (KiB)      Used (KiB) Available (KiB)        %
+datastore256         dir     active       245024372        72942500       159562536   29.77%
+datastore2tb         dir     active      1921725720       544418916      1279614692   28.33%
+local                dir     active        38389120        12618712        23788152   32.87%
+local-lvm        lvmthin     active        51245056            5124        51239931    0.01%
+vmdata               dir     active       960302096       214040652       697407020   22.29%
+
+## ISOs
+Volid                                               Format  Type            Size VMID
+local:iso/SQL2022-SSEI-Dev.iso                      iso     iso          4663296
+local:iso/virtio-win.iso                            iso     iso        877373440
+local:iso/Windows_11_25H2_Enterprise_Eval_en-gb.iso iso     iso       7106525184
+local:iso/Windows_Server_2022_Eval.iso              iso     iso       5044094976
