@@ -22,3 +22,13 @@
 | Console | std VGA, clipboard=vnc (inherited by clones) |
 | Client ISO note | Windows 11 Enterprise eval used (Windows 10 eval no longer available) |
 | Evidence | evidence/phase-2/stage1-template.txt, stage1-template-hardware.png |
+
+
+## Stage 2 - RTR01 (5010)
+| Item | Value |
+|---|---|
+| Role | RRAS NAT, single egress for 10.10.50.0/24 |
+| WAN | net0 / vmbr0, DHCP from home LAN |
+| LAN | net1 / vmbr10, 10.10.50.1/24, no gateway |
+| Domain | Not joined (edge device - decision recorded for identity boundary, F-xx) |
+| Evidence | evidence/phase-2/rtr01-nat.txt |
